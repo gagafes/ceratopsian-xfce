@@ -6,7 +6,7 @@ and the Debian 13 Matte and Clean wallpapers.
 
 ![Ceratopsian desktop](previews/desktop.png)
 
-[Thunar](previews/thunar.png) · [Whisker menu](previews/whisker.png) · [Wallpapers](previews/wallpapers.jpg)
+[Thunar](previews/thunar.png) · [Whisker menu](previews/whisker.png) · [Wallpapers](previews/wallpapers.jpg) · [GRUB background](extras/boot/grub-background.png)
 
 ## Install
 

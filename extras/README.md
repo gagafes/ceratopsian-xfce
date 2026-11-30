@@ -40,7 +40,20 @@ background = /usr/share/backgrounds/ceratopsian-xfce/ceratopsian-matte.png
 user-background = false
 ```
 
-To restore the previous appearance, restore the greeter configuration backup.
+The password field uses the matte-blue accent. To restore the previous
+appearance, restore the greeter configuration backup.
+
+## Xfce panel and terminal
+
+In **Panel Preferences → Appearance**, set the fixed icon size to **16 px**.
+Set the **Status Tray Plugin** icon size to **16 px** and enable a single row.
+Symbolic status icons use matte blue with separate success, warning and error
+colors. Applications that supply full-color tray images keep their own artwork.
+
+In **Xfce Terminal → Preferences → Appearance**, select **Terminus (TTF) 13**
+if the font is installed, disable bold text, and choose a solid background.
+Under **Colors**, select **Ceratopsian** and disable bright colors for bold text.
+On Debian, the optional `fonts-terminus` package supplies the TTF font.
 
 ## GRUB and Plymouth on Debian
 
@@ -51,7 +64,9 @@ bash extras/boot/install-boot-theme.sh --list
 sudo bash extras/boot/install-boot-theme.sh --variant clean
 ```
 
-The selection applies to both stages. Use `--variant clean` for the unbranded artwork or omit `--variant` for the Debian 13 edition. Use `--show-assets --variant clean` to find the two image files for a manual installation.
+The selection applies to both stages. The GRUB installer selects the wallpaper
+in place of any existing graphical GRUB theme. Plymouth shows its estimated
+boot progress as a matte-blue percentage and hides it during password prompts. Use `--variant clean` for the unbranded artwork or omit `--variant` for the Debian 13 edition. Use `--show-assets --variant clean` to find the two image files for a manual installation.
 
 After installing the Debian package, the same script is at `/usr/share/ceratopsian-xfce/extras/boot/install-boot-theme.sh`.
 
@@ -60,3 +75,15 @@ The installer backs up the previous boot files to `/var/backups/ceratopsian-boot
 ## Google Chrome
 
 In **Settings → Appearance**, select **Use GTK theme** to pick up Ceratopsian from your desktop.
+
+## Distribution labels and system cleanup
+
+On an MX system that reports Debian via `/etc/os-release`, an optional local
+GRUB drop-in can set `GRUB_DISTRIBUTOR="Debian GNU/Linux 13 (trixie)"`.
+Keep that setting separate from the theme and update the version when you
+upgrade Debian. Set the text-console banner through `/etc/issue` if desired.
+The Linux console can use regular Terminus through `console-setup`.
+
+The theme does not remove Conky or graphics packages. Those are machine
+administration choices. Simulate package purges with APT and inspect the full
+dependency changes before proceeding, especially for Mesa and firmware.

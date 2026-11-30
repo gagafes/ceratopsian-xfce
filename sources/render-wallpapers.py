@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parents[1]
 WALLPAPER_SIZE = (1920, 1200)
 GRUB_SIZE = (1024, 768)
 # Place the wordmark above the right side of the wave before the GRUB crop.
-GRUB_WORDMARK_TRANSFORM = "matrix(1.5235906,0,0,1.4870045,91.59838,-629.1815)"
+GRUB_WORDMARK_TRANSFORM = "matrix(1.5235906,0,0,1.4870045,91.59838,-621.1815)"
 LANCZOS = Image.Resampling.LANCZOS
 MATTE_SVG = Path("wallpapers/ceratopsian-matte.svg")
 CLEAN_SVG = Path("wallpaper-variants/clean.svg")

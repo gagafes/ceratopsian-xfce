@@ -30,20 +30,20 @@ prompt_active = 0;
 
 #-----------------------------Text-image functions----------------------------
 
-# Set the text colour in (rgb / 256)
-text_colour.red = 1.0;
-text_colour.green = 1.0;
-text_colour.blue = 1.0;
+# Matte blue from the Ceratopsian palette, in RGB fractions.
+text_colour.red = 0.5569;
+text_colour.green = 0.6745;
+text_colour.blue = 0.7373;
 
-# Tinted text #988592
-tinted_text_colour.red = 1.0;
-tinted_text_colour.green = 1.0;
-tinted_text_colour.blue = 1.0;
+# Tinted messages
+tinted_text_colour.red = 0.5569;
+tinted_text_colour.green = 0.6745;
+tinted_text_colour.blue = 0.7373;
 
-# Action Text - #ffffff - RGB 255 255 255
-action_text_colour.red = 1.0;
-action_text_colour.green = 1.0;
-action_text_colour.blue = 1.0;
+# Action messages
+action_text_colour.red = 0.5569;
+action_text_colour.green = 0.6745;
+action_text_colour.blue = 0.7373;
 
 # Orange - #ff4012 - RGB 255 64 18
 debugsprite = Sprite();
@@ -54,7 +54,7 @@ debugsprite_medium.SetPosition(0, (Window.GetHeight (0) - 100), 1);
 
 # General purpose function to create text
 fun WriteText (text, colour) {
-    image = Image.Text (text, colour.red, colour.green, colour.blue);
+    image = Image.Text (text, colour.red, colour.green, colour.blue, 1, "Monospace 13");
     return image;
 }
 
@@ -507,7 +507,7 @@ Plymouth.SetDisplayPasswordFunction (display_password_callback);
 Plymouth.SetMessageFunction (message_callback);
 
 
-# Plymouth.SetBootProgressFunction: the callback function is called with two numbers, the progress (between 0 and 1) and the time spent booting so far
+# Plymouth.SetBootProgressFunction: the callback function is called with two numbers, elapsed boot time followed by estimated progress (0 to 1)
 # Plymouth.SetRootMountedFunction: the callback function is called when a new root is mounted
 # Plymouth.SetKeyboardInputFunction: the callback function is called with a string containing a new character entered on the keyboard
 
@@ -938,7 +938,38 @@ Plymouth.SetUpdateStatusFunction (update_status_callback);
 #    return rotated_img;
 #}
 
-Plymouth.SetRefreshFunction (update_wallpaper);
+# Display the progress estimate supplied by Plymouth during normal boot.
+global.boot_progress_percent = 0;
+global.boot_progress_drawn = -1;
+global.boot_progress_sprite = Sprite ();
+
+fun record_boot_progress (duration, fraction) {
+    global.boot_progress_percent = Math.Int (Math.Min (100, Math.Max (0, fraction * 100)));
+}
+
+fun refresh_boot_progress () {
+    update_wallpaper ();
+
+    if (Plymouth.GetMode () != "boot" || prompt_active) {
+        global.boot_progress_sprite.SetOpacity (0);
+        return;
+    }
+
+    if (global.boot_progress_drawn != global.boot_progress_percent) {
+        global.boot_progress_image = Image.Text (global.boot_progress_percent + "%",
+                                                 0.5569, 0.6745, 0.7373, 1, "Monospace 13");
+        global.boot_progress_sprite.SetImage (global.boot_progress_image);
+        global.boot_progress_drawn = global.boot_progress_percent;
+    }
+
+    local.x = Window.GetX () + (Window.GetWidth () - global.boot_progress_image.GetWidth ()) / 2;
+    local.y = Window.GetY () + Window.GetHeight () * 0.78;
+    global.boot_progress_sprite.SetPosition (x, y, 2);
+    global.boot_progress_sprite.SetOpacity (1);
+}
+
+Plymouth.SetBootProgressFunction (record_boot_progress);
+Plymouth.SetRefreshFunction (refresh_boot_progress);
 
 
 #-----------------------------------------Display Normal stuff -----------------------

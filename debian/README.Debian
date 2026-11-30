@@ -24,4 +24,5 @@ Optional boot integration on Debian-family systems
 To activate the selected art for GRUB and Plymouth, run the same script
 with sudo and add --variant default or --variant clean. The script saves
 a backup of the previous boot configuration and regenerates the boot
-files. The theme archive's extras guide covers Qt and LightDM.
+files. See README.md in this documentation directory for the terminal,
+tray, Qt and LightDM settings.

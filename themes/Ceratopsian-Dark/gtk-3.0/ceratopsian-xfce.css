@@ -24,6 +24,10 @@
   padding: 3px;
 }
 
+#screen.lightdm-gtk-greeter #prompt_entry {
+  color: @ceratopsian_icon;
+}
+
 #screen.lightdm-gtk-greeter #prompt_entry:focus {
   border-color: @ceratopsian_focus;
   box-shadow: inset 0 0 0 1px @ceratopsian_focus;
@@ -63,23 +67,22 @@
 }
 
 /* Names set by the widgets are independent of the panel's plugin IDs. */
-#pulseaudio-button image,
-#xfce4-power-manager-plugin image,
-.xfce4-panel #sn-button-box image,
-.xfce4-panel #sn-button arrow,
 .xfce4-panel .launcher arrow {
   color: @ceratopsian_icon;
 }
 
-#pulseaudio-button image:not(.recording-indicator) {
-  -gtk-icon-style: symbolic;
-  -gtk-icon-transform: scale(.65);
+.xfce4-panel #sn-button-box image,
+.xfce4-panel #sn-button arrow,
+#pulseaudio-button image:not(.recording-indicator),
+#xfce4-power-manager-plugin image {
+  color: #a9bec9;
+  opacity: 1;
+  -gtk-icon-palette: success #a7c2b4, warning #d7b477, error #dda0a0;
 }
 
+#pulseaudio-button image:not(.recording-indicator),
 #xfce4-power-manager-plugin image {
   -gtk-icon-style: symbolic;
-  -gtk-icon-transform: scale(.68);
-  -gtk-icon-palette: success @ceratopsian_focus, warning @warning_color, error @error_color;
 }
 
 .xfce4-panel .tasklist button image {
@@ -92,19 +95,12 @@
 
 .xfce4-panel #sn-button {
   background-color: transparent;
-  background-image: radial-gradient(circle closest-side, #354954 94%, transparent 100%);
-  background-size: 20px 20px;
-  background-position: center;
-  background-repeat: no-repeat;
+  background-image: none;
 }
 
 .xfce4-panel #sn-button:hover {
-  background-color: transparent;
-  background-image: radial-gradient(circle closest-side, #486371 94%, transparent 100%);
-}
-
-.xfce4-panel #sn-button-box image {
-  opacity: .66;
+  background-color: #354954;
+  background-image: none;
 }
 
 .xfce4-panel wnck-pager {

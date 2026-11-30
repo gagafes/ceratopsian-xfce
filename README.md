@@ -2,7 +2,8 @@
 
 A graphite and matte blue-grey theme for Xfce 4.20 on Debian 13. It includes
 GTK 2, 3 and 4 styles, icons, dark and light cursors, an Xfce Terminal palette,
-and the Debian 13 Matte and Clean wallpapers.
+and the Debian 13 Matte and Clean wallpapers. The optional boot theme adds a
+Plymouth progress estimate and matching GRUB artwork.
 
 ![Ceratopsian desktop](previews/desktop.png)
 
@@ -13,7 +14,7 @@ and the Debian 13 Matte and Clean wallpapers.
 Download the [Debian package](https://github.com/gagafes/ceratopsian-xfce/releases/latest) and run this from your download directory.
 
 ```sh
-sudo apt install ./ceratopsian-xfce_0.1.0-1_all.deb
+sudo apt install ./ceratopsian-xfce_0.2.0-1_all.deb
 ```
 
 In Xfce Settings, select **Ceratopsian Dark** under **Appearance → Style**,

@@ -1,3 +1,13 @@
+ceratopsian-xfce (0.2.0-1) unstable; urgency=medium
+
+  * Match the white Debian 13 wordmark across the desktop, LightDM, GRUB
+    and Plymouth, positioning it above the right-hand wave in GRUB.
+  * Improve symbolic panel icon contrast and use distinct status colors.
+  * Show estimated boot progress in Plymouth and tint the boot text.
+  * Document the compact tray and Terminus terminal setup.
+
+ -- gagafes <344397043+gagafes@users.noreply.github.com>  Mon, 30 Nov 2026 16:35:00 +0100
+
 ceratopsian-xfce (0.1.0-1) unstable; urgency=medium
 
   * Package the Ceratopsian Dark Xfce theme.
